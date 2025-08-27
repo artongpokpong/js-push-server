@@ -2,14 +2,15 @@ const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const webPush = require('web-push');
-
+require('dotenv').config();
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
 // ใส่คีย์ของคุณตรงนี้
-const VAPID_PUBLIC = '';
-const VAPID_PRIVATE = '';
+const VAPID_PUBLIC = process.env.PUBLIC;
+const VAPID_PRIVATE = process.env.PRIVATE;
+const HostDN = process.env.HOST
 webPush.setVapidDetails('mailto:you@example.com', VAPID_PUBLIC, VAPID_PRIVATE);
 
 // เก็บ subscription ในหน่วยความจำ (เดโม)
